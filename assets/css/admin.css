@@ -1,0 +1,277 @@
+/* ==============================
+   PharmaPlus — Admin Panel Styles
+   Palette: Matches Main Site Global Variables
+   ============================== */
+
+@import url('style.css');
+
+:root {
+    --sidebar-width: 280px;
+    --sidebar-bg: #ffffff;
+    --topbar-height: 70px;
+    --primary-light: #e6f7f2;
+    --primary-dark: #07704d;
+    --primary: #0d9b6b;
+    --gray-50: #f6fbf9;
+    --gray-100: #eef7f3;
+    --gray-200: #d8ece5;
+}
+
+body {
+    background: var(--gray-50) !important;
+}
+
+/* ADMIN LAYOUT */
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.admin-sidebar {
+    width: var(--sidebar-width);
+    background: var(--sidebar-bg);
+    border-right: 1px solid var(--gray-200);
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    z-index: 1050;
+    transition: all 0.3s ease;
+}
+
+.sidebar-brand {
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--gray-100);
+}
+
+.sidebar-brand .logo-text {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+}
+
+.sidebar-brand .logo-text span {
+    color: var(--accent);
+}
+
+.sidebar-nav {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 1rem 0;
+}
+
+.nav-section {
+    padding: 0.75rem 1.5rem 0.25rem;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--gray-500);
+    font-weight: 700;
+}
+
+.sidebar-nav a {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 1.5rem;
+    color: var(--gray-600);
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s;
+    gap: 12px;
+}
+
+.sidebar-nav a i {
+    width: 20px;
+    font-size: 1.1rem;
+    text-align: center;
+}
+
+.sidebar-nav a:hover, .sidebar-nav a.active {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    border-right: 4px solid var(--primary);
+}
+
+.badge-count {
+    margin-left: auto;
+    padding: 2px 8px;
+    font-size: 0.7rem;
+    border-radius: 99px;
+    font-weight: 700;
+    color: white;
+}
+
+/* TOPBAR */
+.admin-topbar {
+    height: var(--topbar-height);
+    background: white;
+    border-bottom: 1px solid var(--gray-200);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.topbar-search {
+    max-width: 400px;
+    width: 100%;
+}
+
+.topbar-search .form-control {
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.admin-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+/* STAT CARDS */
+.stat-card {
+    background: white;
+    border-radius: 16px;
+    padding: 1.5rem;
+    border: 1px solid transparent;
+    transition: all 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary-mid);
+    box-shadow: 0 10px 30px rgba(13, 155, 107, 0.08);
+}
+
+.stat-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.trend {
+    font-weight: 700;
+}
+
+.trend-up { color: #0d9b6b; }
+.trend-down { color: #c0392b; }
+
+/* TABLES */
+.admin-table-wrap {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--gray-200);
+}
+
+.admin-table-header {
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.admin-table {
+    width: 100%;
+}
+
+.admin-table th {
+    background: var(--gray-50);
+    padding: 1rem 1.5rem;
+    font-weight: 700;
+    color: var(--gray-600);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.admin-table td {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--gray-100);
+    vertical-align: middle;
+}
+
+/* UTILITIES */
+.fw-800 { font-weight: 800; }
+.fw-700 { font-weight: 700; }
+.fw-600 { font-weight: 600; }
+.fw-500 { font-weight: 500; }
+
+.text-primary-dark { color: var(--primary-dark); }
+.bg-primary-light { background: var(--primary-light); }
+
+.animate-fade-up {
+    animation: fadeUp 0.6s ease forwards;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* MOBILE RESPONSIVENESS */
+/* BADGES & STATUS */
+.status-badge {
+    padding: 0.35rem 1rem;
+    border-radius: 99px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status-pending { background: #fff3cd; color: #856404; }
+.status-approved { background: #d1ecf1; color: #0c5460; }
+.status-delivered { background: #d4edda; color: #155724; }
+.status-cancelled { background: #f8d7da; color: #721c24; }
+
+/* MISC */
+.btn-outline-custom {
+    border: 1.5px solid var(--primary);
+    color: var(--primary);
+    background: transparent;
+    font-weight: 700;
+    transition: all 0.2s;
+}
+
+.btn-outline-custom:hover {
+    background: var(--primary);
+    color: white;
+}
+
+@media (max-width: 991px) {
+    .admin-sidebar {
+        position: fixed;
+        left: -280px;
+        height: 100vh;
+        box-shadow: 0 0 40px rgba(0,0,0,0.1);
+    }
+    
+    .admin-sidebar.show {
+        left: 0;
+    }
+}
